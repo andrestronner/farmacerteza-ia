@@ -9,4 +9,7 @@ for line in Path(".env").read_text(encoding="utf-8").splitlines() if Path(".env"
         if key.strip().startswith("FARMA_"):
             os.environ.setdefault(key.strip(),value.strip())
 if __name__=="__main__":
-    uvicorn.run("app.main:app",host=os.getenv("FARMA_HOST","127.0.0.1"),port=int(os.getenv("FARMA_PORT","8080")))
+    host = os.getenv("FARMA_HOST", "127.0.0.1")
+    if host not in {"127.0.0.1", "::1"}:
+        raise SystemExit("La demostración solo admite interfaces loopback.")
+    uvicorn.run("app.main:app", host=host, port=int(os.getenv("FARMA_PORT", "8080")))

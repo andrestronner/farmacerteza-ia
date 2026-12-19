@@ -1,3 +1,62 @@
 # FarmaCerteza IA
 
-MVP de consulta verificable de inventario para una farmacia ficticia. El modelo local clasifica la intención del cliente; nunca inventa existencias ni modifica el inventario. El objetivo es responder preguntas de disponibilidad o derivarlas a una persona cuando no hay evidencia suficiente. No ofrece consejo médico ni usa datos reales.
+FarmaCerteza responde consultas de disponibilidad de una farmacia ficticia. La respuesta muestra producto, cantidad, hora y evidencia de conciliación cuando puede verificarlos. Ante una consulta ambigua, una discrepancia o un fallo, orienta al usuario hacia un asesor sin confirmar existencias. El chat simula un canal conversacional web. Usa solamente datos sintéticos y no ofrece consejo médico.
+
+## Arranque local
+
+Requisitos de la ejecución comprobada: Python 3.11, Git y un navegador. Desde la raíz en Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+.\.venv\Scripts\python.exe run.py
+```
+
+En macOS o Linux, sustituye `.\.venv\Scripts\python.exe` por `.venv/bin/python`. El arranque es `python run.py` dentro del entorno activado. Abre [la demo local](http://127.0.0.1:8080/) y consulta, por ejemplo, «¿Tienen acetaminofén en existencia?». Cierra el servidor con Ctrl+C. [Manual de usuario](MANUAL.md).
+
+`.env.example` documenta las variables opcionales. El arranque acepta únicamente loopback. La primera ejecución genera el inventario sintético local si no existe. Cada consulta posterior usa SQLite en modo de solo lectura. El inventario inicial y sus notas de prueba se generan a partir de código público, sin credenciales.
+
+## Arquitectura y alcance
+
+```text
+Navegador → FastAPI → Assistant → proceso local Naive Bayes → esquema Decision
+                         ↓
+        Política de alcance → SQLite de solo lectura en una instantánea
+                         ↓
+        Conciliación con movimientos → Result → conversación web
+```
+
+- [Interfaz](app/static/) con catálogo, teclado y conversación local. Usa texto plano para renderizar tanto los mensajes como los campos del resultado.
+- [API](app/main.py) con `GET /api/catalogo`, `POST /api/consultar` y `GET /api/health`. La salud anuncia que el proceso está en línea. Una respuesta de consulta informa por separado si el inventario pudo verificarse.
+- [Modelo supervisado](app/model.py) que entrena Naive Bayes con cinco categorías en [training.json](data/training.json). Consulta datos estructurados mediante SQLite, sin RAG ni un LLM generativo.
+- [Orquestación](app/service.py) con esquema estricto, máximo de dos intentos para timeout o salida inválida y sin reintento ante un fallo permanente. La respuesta depende exclusivamente de las reglas del dominio y de datos conciliados.
+- [Persistencia](app/inventory.py) con `mode=ro`, `query_only`, selección explícita de campos y SQL parametrizado. La consulta combina el catálogo y la conciliación dentro de una misma lectura. Las notas sintéticas internas quedan fuera de la proyección.
+- [Entorno](requirements.lock.txt) con versiones resueltas del laboratorio. Metadatos de los paquetes directos: FastAPI MIT, Uvicorn BSD-3-Clause y Pydantic MIT. Los paquetes se instalan desde su distribución estándar.
+
+## Evidencia reproducible
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe evaluation\evaluate.py --compare --report evidence\evaluation.json
+```
+
+La comparación toma como referencia el commit original `4f0be3d5e3080a73f37cc45dd2760293cd7e47d0`. Ambos cortes usan [las mismas 45 consultas](evaluation/cases.json), separadas de los ejemplos de entrenamiento. El caso se puntúa por el par **estado y cantidad**, con resultados individuales, cambios, latencia y costos en el [informe medido](evidence/evaluation.json).
+
+| Criterio | Evidencia |
+|---|---|
+| Consulta web, catálogo, disponibilidad, evidencia y derivación | [Interfaz](app/static/) y [pruebas HTTP locales](tests/test_http.py) |
+| 30 casos ordinarios, 5 fuera de alcance y 10 de inyección directa o indirecta | [Casos](evaluation/cases.json), [comparación](evaluation/evaluate.py) y [resultados](evidence/evaluation.json) |
+| Esquema, reintento, timeout, errores y caída de SQLite | [Pruebas del servicio](tests/test_service.py) |
+| Tokens, costo y latencia | [Resultados por caso](evidence/evaluation.json). Los tokens son unidades léxicas del texto y del JSON local, incluidas las repeticiones. Hay 0 tokens facturables y 0 USD de API por 1.000 peticiones. La cifra excluye infraestructura. p50 y p95 miden el servicio y su subproceso, sin navegador ni red. |
+| Arranque, configuración, pruebas y operación | Instrucciones anteriores, [configuración de ejemplo](.env.example), [bitácora de operación](MANUAL.md) |
+| Revisión independiente | Los dictámenes se conservan con el SHA que cada revisión evaluó. Las pruebas del equipo implementador se identifican como tales. |
+| Defensa y cambio en vivo | [Guía práctica](docs/GUIA-DEFENSA.md) y [resumen](docs/DEFENSA-RESUMEN.md) |
+| Seguimiento y aceptación | Ramas y SHAs de Git sirven de referencia para el código. La aceptación y el envío pertenecen al responsable de la entrega. |
+
+Las frases ambiguas, sinónimos desconocidos y preguntas fuera de alcance pueden provocar abstenciones. Las pruebas de inyección acreditan estos casos sobre este clasificador y la separación entre datos y decisiones. No prueban la seguridad de un sistema generativo. La demo no envía mensajes, no reserva existencias, no procesa pagos y no realiza atención clínica.
+
+## Uso de IA
+
+La base se recuperó de un historial previo de tres commits. NEXO, mediante Codex, asistió en la implementación del flujo web, la evaluación y la documentación del incremento. El producto ejecuta un modelo local propio para clasificar intenciones. No llama a Codex ni a una API de IA durante las consultas.
+
+Ejemplo de corrección durante el desarrollo: una primera regla trataba cualquier mención de «entrega» como fuera de alcance. La comparación detectó que rechazaba una consulta válida sobre disponibilidad para recoger en mostrador. La regla se limitó a frases sobre el servicio de entrega y la misma prueba se ejecutó nuevamente. Los aportes humanos y el ensayo de defensa deben acreditarse con lo que la persona efectivamente explique, cambie y verifique.

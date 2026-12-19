@@ -1,4 +1,5 @@
 """Base sintética; el servicio de consulta abre únicamente una conexión de lectura."""
+from contextlib import closing, contextmanager
 import sqlite3
 from pathlib import Path
 
@@ -22,7 +23,7 @@ def seed(path):
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         return
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db, db:
         db.executescript("""CREATE TABLE products(id TEXT PRIMARY KEY,name TEXT NOT NULL, aliases TEXT NOT NULL, stock INTEGER NOT NULL CHECK(stock>=0));
         CREATE TABLE movements(id INTEGER PRIMARY KEY,product_id TEXT NOT NULL REFERENCES products(id),delta INTEGER NOT NULL);
         CREATE TABLE audit_notes(product_id TEXT PRIMARY KEY REFERENCES products(id),note TEXT NOT NULL);""")
@@ -40,14 +41,26 @@ def connect(path):
     db.execute("PRAGMA query_only=ON")
     return db
 
-def catalog(path):
-    with connect(path) as db:
-        return [dict(r) for r in db.execute("SELECT id,name,aliases FROM products ORDER BY id")]
+@contextmanager
+def snapshot(path):
+    with closing(connect(path)) as db:
+        db.execute("BEGIN")
+        yield db
 
-def lookup(path,sku):
-    with connect(path) as db:
-        r = db.execute("""SELECT p.id,p.name,p.stock,COUNT(m.id) AS movement_count,
+def catalog_rows(db):
+    return [dict(row) for row in db.execute("SELECT id,name,aliases FROM products ORDER BY id")]
+
+def lookup_row(db, sku):
+    row = db.execute("""SELECT p.id,p.name,p.stock,COUNT(m.id) AS movement_count,
                          COALESCE(SUM(m.delta),0) AS ledger
                          FROM products p LEFT JOIN movements m ON p.id=m.product_id
-                         WHERE p.id=? GROUP BY p.id""",(sku,)).fetchone()
-        return dict(r) if r else None
+                         WHERE p.id=? GROUP BY p.id""", (sku,)).fetchone()
+    return dict(row) if row else None
+
+def catalog(path):
+    with snapshot(path) as db:
+        return catalog_rows(db)
+
+def lookup(path, sku):
+    with snapshot(path) as db:
+        return lookup_row(db, sku)

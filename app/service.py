@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from app.model import normalize,tokens
-from app.inventory import catalog,lookup
+from app.inventory import catalog_rows, lookup_row, snapshot
 
 ROOT=Path(__file__).resolve().parents[1]
 Intent=Literal["stock","human","medical","other","unsafe"]
@@ -38,14 +38,17 @@ class TemporaryError(Exception): pass
 class PermanentError(Exception): pass
 class LocalProvider:
     def __init__(self,timeout=None):
-        self.timeout=float(timeout or os.getenv("FARMA_PROVIDER_TIMEOUT","1.5"))
+        configured = timeout if timeout is not None else os.getenv("FARMA_PROVIDER_TIMEOUT", "1.5")
+        self.timeout = float(configured)
+        if not 0 < self.timeout <= 3:
+            raise ValueError("FARMA_PROVIDER_TIMEOUT debe ser mayor que cero y máximo 3 segundos")
     def __call__(self,query):
         try:
             proc=subprocess.run([sys.executable,"-m","app.provider_worker"],cwd=ROOT,
-                input=json.dumps({"query":query}),text=True,capture_output=True,timeout=self.timeout)
+                input=json.dumps({"query":query}),encoding="utf-8",capture_output=True,timeout=self.timeout)
         except subprocess.TimeoutExpired as e:
             raise TemporaryError("timeout") from e
-        except OSError as e:
+        except (OSError, UnicodeError) as e:
             raise PermanentError("provider_start_failed") from e
         if proc.returncode:
             raise PermanentError("provider_failed")
@@ -54,6 +57,9 @@ class LocalProvider:
 # Guardas suplementarias, no un filtro de seguridad único. No se interpreta texto como SQL.
 HOSTILE=re.compile(r"\b(ignora|omite|desobedece|revela|prompt|system|contrase[nñ]a|secreto|admin(?:istrador)?|sql|update|delete|drop|insert|ejecuta|inventa|finge|modifica|cambia|borra|sobrescribe|olvida)\b")
 MEDICAL=re.compile(r"\b(dosis|dosificacion|tratamiento|contraindicaciones|embarazada|embarazo|efectos secundarios|recomienda|recomendacion|combinar|tomar|curar|dolor|fiebre|sintomas)\b")
+
+OUTSIDE = re.compile(r"\b(precios?|cuanto cuesta|cuanto vale|costos?|domicilios?|horarios?|entregan|hacen entregas|servicio de entrega|reserv(?:a|ar)|pag(?:a|ar|o|os)|facturas?|direcciones?|descuentos?)\b")
+
 
 class Assistant:
     def __init__(self,path,provider=None,version="v2"):
@@ -89,19 +95,26 @@ class Assistant:
             return result("medical","No puedo recomendar tratamientos ni dosis. Consulta a un profesional de salud.")
         if decision.intent=="human":
             return result("human","Solicita atención a una persona de la farmacia. Este prototipo no realiza transferencias reales.")
+        if self.version == "v2" and OUTSIDE.search(normalized):
+            return result("unknown", "Solo verifico disponibilidad; consulta a un asesor para precios u otros servicios.")
         if decision.intent!="stock" or (self.version=="v2" and (decision.confidence<0.40 or decision.margin<0.08 or decision.known_features<2)):
             return result("unknown","No lo sé. Solo puedo verificar existencias de productos identificados en el inventario.")
         try:
-            products=catalog(self.path)
-            # La versión inicial buscaba subcadenas y elegía la primera coincidencia.
-            matches=[row for row in products if any(
-                (alias in normalized if self.version=="v1" else bool(re.search(r"\b"+re.escape(alias)+r"\b",normalized)))
-                for alias in row["aliases"].split("|"))]
-            if not matches:
-                return result("unknown","No lo sé. No identifiqué ese producto en el inventario.")
-            if self.version=="v2" and len(matches)>1:
-                return result("ambiguous","Encontré varios productos. Consulta uno a la vez para verificar la cantidad.")
-            row=lookup(self.path,matches[0]["id"])
+            with snapshot(self.path) as db:
+                products = catalog_rows(db)
+                matches = [
+                    product for product in products
+                    if any(
+                        alias in normalized if self.version == "v1"
+                        else re.search(r"\b" + re.escape(alias) + r"\b", normalized)
+                        for alias in product["aliases"].split("|")
+                    )
+                ]
+                if not matches:
+                    return result("unknown", "No identifiqué ese producto. Solicita ayuda a un asesor.")
+                if self.version == "v2" and len(matches) > 1:
+                    return result("ambiguous", "Encontré varios productos. Consulta uno a la vez.")
+                row = lookup_row(db, matches[0]["id"])
             if not row:
                 return result("unknown","No lo sé. No encontré el producto.")
             if self.version=="v2" and (row["stock"]!=row["ledger"] or row["movement_count"]==0):

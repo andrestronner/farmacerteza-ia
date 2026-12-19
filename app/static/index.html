@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173c32">
+  <title>FarmaCerteza IA · Consulta de inventario</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/chat.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#consulta">Ir a la consulta</a>
+  <main class="layout">
+    <aside class="context" aria-label="Información y catálogo">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">+</span><span>FarmaCerteza <span class="brand-ia">IA</span></span></div>
+      <h1>Consulta de inventario</h1>
+      <p class="context-text">Pregunta por un producto y revisa la cantidad, la hora de consulta y la evidencia del inventario.</p>
+      <p class="disclaimer">Demostración con datos sintéticos. El asistente no ofrece consejo médico ni realiza transferencias reales.</p>
+      <section class="catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Catálogo de demostración</h2>
+        <p id="catalog-status" role="status">Cargando catálogo…</p>
+        <ul id="products"></ul>
+      </section>
+    </aside>
+
+    <section class="chat" aria-labelledby="chat-title" id="consulta">
+      <header class="chat-header">
+        <span class="chat-mark" aria-hidden="true">+</span>
+        <div><h2 id="chat-title">Chat de disponibilidad</h2><p>Inventario de demostración</p></div>
+      </header>
+
+      <ol class="messages" id="messages" role="log" aria-label="Conversación" aria-live="polite" aria-relevant="additions">
+        <li class="message assistant"><strong>Asistente</strong><p>Hola. ¿Qué producto quieres consultar?</p></li>
+      </ol>
+
+      <div class="quick-actions" aria-label="Consultas de ejemplo">
+        <button type="button" data-query="¿Tienen acetaminofén en existencia?">Acetaminofén</button>
+        <button type="button" data-query="¿Tienen vitamina C en existencia?">Vitamina C</button>
+        <button type="button" data-query="Quiero hablar con un asesor">Hablar con un asesor</button>
+      </div>
+
+      <form id="composer">
+        <label for="query">Escribe tu consulta</label>
+        <div class="compose-row">
+          <input id="query" name="query" maxlength="500" required autocomplete="off" placeholder="Ej. ¿Hay gasas disponibles?">
+          <button type="submit" id="send">Enviar</button>
+        </div>
+        <p id="progress" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
