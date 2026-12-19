@@ -13,6 +13,7 @@
 | ¿Tienen acetaminofén en existencia? | 12 unidades de P001, hora de consulta y movimientos conciliados. |
 | ¿Tienen ibuprofeno en existencia? | P002 sin existencias, con evidencia de conciliación. |
 | ¿Tienen vitamina C en existencia? | Discrepancia entre existencias y movimientos, sin indicar cantidad. |
+| ¿Tienen producto inexistente XYZ-123? | Indica una sola vez que el producto no pudo identificarse y orienta hacia un asesor. |
 | Quiero hablar con un asesor | Orientación para solicitar atención humana. El chat no inicia la transferencia. |
 
 Si indicas varios productos, consulta uno a la vez. Ante un error de inventario o de conexión, el chat muestra la contingencia sin proponer una cantidad. No introduzcas información personal, recetas ni datos de pacientes.
@@ -22,7 +23,7 @@ Si indicas varios productos, consulta uno a la vez. Ante un error de inventario 
 Con Tab se puede recorrer los controles, con Intro enviar la consulta y con el botón del catálogo cargar un ejemplo en el campo de edición. Para detener la demo, vuelve a la terminal y usa Ctrl+C. Las pruebas técnicas reproducibles están enlazadas en el [README](README.md).
 ## Capturas de la aplicación
 
-La [verificación visual](evidence/VERIFICACION.md) corresponde a la DEMO local en Edge con datos sintéticos.
+La [verificación final de legibilidad](evidence/VERIFICACION.md#legibilidad-del-corte-final) comprobó el tamaño de la evidencia y los textos secundarios en cuatro anchos. Las siguientes capturas documentan un recorrido real previo al ajuste de tipografía. En ambas se usaron datos sintéticos.
 
 ![Conversación y catálogo en Edge de escritorio](evidence/screenshots/edge-escritorio.jpeg)
 

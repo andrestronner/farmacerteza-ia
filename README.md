@@ -4,9 +4,11 @@ FarmaCerteza responde consultas de disponibilidad de una farmacia ficticia. La r
 
 ## Arranque local
 
-Requisitos de la ejecución comprobada: Python 3.11, Git y un navegador. Desde la raíz en Windows PowerShell:
+Usa Python 3.11, Git y un navegador. El MVP publicado está en la rama `dev/mvp`. Para una copia nueva en Windows PowerShell:
 
 ```powershell
+git clone --branch dev/mvp https://github.com/andrestronner/farmacerteza-ia.git
+cd farmacerteza-ia
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
 .\.venv\Scripts\python.exe run.py
@@ -40,7 +42,7 @@ Navegador → FastAPI → Assistant → proceso local Naive Bayes → esquema De
 .\.venv\Scripts\python.exe evaluation\evaluate.py --compare --report .venv\evaluation-local.json
 ```
 
-La comparación toma como referencia el commit original `4f0be3d5e3080a73f37cc45dd2760293cd7e47d0`. Ambos cortes usan [las mismas 45 consultas](evaluation/cases.json), separadas de los ejemplos de entrenamiento. El caso se puntúa por el par **estado y cantidad**, con resultados individuales, cambios, latencia y costos en el [informe medido](evidence/evaluation.json).
+La comparación toma como referencia el commit original `4f0be3d5e3080a73f37cc45dd2760293cd7e47d0`. Ambos cortes usan [las mismas 45 consultas](evaluation/cases.json), separadas de los ejemplos de entrenamiento. La puntuación usa el par **estado y cantidad**. Pasaron **19/19 pruebas** y la evaluación pasó de **43/45 a 45/45**. El [informe medido](evidence/evaluation.json) contiene el detalle por caso y la [matriz de verificación](evidence/VERIFICACION.md) cubre los ocho requisitos.
 
 | Criterio | Evidencia |
 |---|---|
