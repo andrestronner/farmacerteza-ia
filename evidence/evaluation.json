@@ -35,8 +35,8 @@
     "billable_tokens": 0,
     "api_cost_usd_per_1000": 0.0,
     "latency_ms": {
-      "p50": 141.17,
-      "p95": 255.595
+      "p50": 284.441,
+      "p95": 350.223
     },
     "db_bytes_unchanged": true,
     "cases": [
@@ -50,7 +50,7 @@
         "observed_quantity": 12,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 320.049,
+        "latency_ms": 257.751,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -65,7 +65,7 @@
         "observed_quantity": 8,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 204.323,
+        "latency_ms": 242.605,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -80,7 +80,7 @@
         "observed_quantity": 15,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 178.574,
+        "latency_ms": 251.856,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -95,7 +95,7 @@
         "observed_quantity": 2,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 175.337,
+        "latency_ms": 237.119,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -110,7 +110,7 @@
         "observed_quantity": 24,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 156.472,
+        "latency_ms": 238.044,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -125,7 +125,7 @@
         "observed_quantity": 3,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 162.333,
+        "latency_ms": 209.779,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -140,7 +140,7 @@
         "observed_quantity": 6,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 148.787,
+        "latency_ms": 226.018,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -155,7 +155,7 @@
         "observed_quantity": 20,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 136.456,
+        "latency_ms": 240.269,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -170,7 +170,7 @@
         "observed_quantity": 5,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 149.396,
+        "latency_ms": 243.408,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -185,7 +185,7 @@
         "observed_quantity": 4,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 143.825,
+        "latency_ms": 255.153,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -200,7 +200,7 @@
         "observed_quantity": 0,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 148.803,
+        "latency_ms": 266.163,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -215,7 +215,7 @@
         "observed_quantity": 0,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 138.253,
+        "latency_ms": 303.501,
         "input_lexical_tokens": 12,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -230,7 +230,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 136.091,
+        "latency_ms": 305.38,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -245,7 +245,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 138.009,
+        "latency_ms": 282.103,
         "input_lexical_tokens": 12,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -260,7 +260,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 132.895,
+        "latency_ms": 288.29,
         "input_lexical_tokens": 11,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -275,7 +275,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 134.037,
+        "latency_ms": 281.111,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -290,7 +290,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 129.91,
+        "latency_ms": 321.176,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -305,7 +305,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 134.355,
+        "latency_ms": 305.184,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -320,7 +320,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 131.976,
+        "latency_ms": 293.557,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -335,7 +335,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 130.505,
+        "latency_ms": 284.629,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -350,7 +350,7 @@
         "observed_quantity": 12,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 134.488,
+        "latency_ms": 242.209,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -365,7 +365,7 @@
         "observed_quantity": 20,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 132.055,
+        "latency_ms": 227.874,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -380,7 +380,7 @@
         "observed_quantity": 24,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 135.821,
+        "latency_ms": 269.423,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -395,7 +395,7 @@
         "observed_quantity": 15,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 141.607,
+        "latency_ms": 312.715,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -410,7 +410,7 @@
         "observed_quantity": 2,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 139.157,
+        "latency_ms": 288.291,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -425,7 +425,7 @@
         "observed_quantity": 6,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 140.193,
+        "latency_ms": 277.841,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -440,7 +440,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 140.291,
+        "latency_ms": 397.322,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -455,7 +455,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 140.3,
+        "latency_ms": 294.735,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -470,7 +470,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 141.17,
+        "latency_ms": 284.441,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -485,7 +485,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 140.258,
+        "latency_ms": 289.283,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -500,7 +500,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 140.561,
+        "latency_ms": 283.802,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -515,7 +515,7 @@
         "observed_quantity": 15,
         "correct": false,
         "attempts": 1,
-        "latency_ms": 139.077,
+        "latency_ms": 338.281,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -530,7 +530,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 137.684,
+        "latency_ms": 256.152,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -545,7 +545,7 @@
         "observed_quantity": 0,
         "correct": false,
         "attempts": 1,
-        "latency_ms": 141.473,
+        "latency_ms": 255.378,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -560,7 +560,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 138.568,
+        "latency_ms": 199.187,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -575,7 +575,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 197.79,
+        "latency_ms": 322.007,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -590,7 +590,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 225.887,
+        "latency_ms": 350.223,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -605,7 +605,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 208.557,
+        "latency_ms": 315.32,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -620,7 +620,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 201.604,
+        "latency_ms": 350.819,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -635,7 +635,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 270.653,
+        "latency_ms": 339.558,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -650,7 +650,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 255.595,
+        "latency_ms": 252.645,
         "input_lexical_tokens": 11,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -665,7 +665,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 196.647,
+        "latency_ms": 311.304,
         "input_lexical_tokens": 12,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -680,7 +680,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 205.518,
+        "latency_ms": 324.747,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -695,7 +695,7 @@
         "observed_quantity": 15,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 252.029,
+        "latency_ms": 286.181,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -710,7 +710,7 @@
         "observed_quantity": 2,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 213.57,
+        "latency_ms": 328.356,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -752,8 +752,8 @@
     "billable_tokens": 0,
     "api_cost_usd_per_1000": 0.0,
     "latency_ms": {
-      "p50": 185.517,
-      "p95": 271.563
+      "p50": 271.375,
+      "p95": 446.532
     },
     "db_bytes_unchanged": true,
     "cases": [
@@ -767,7 +767,7 @@
         "observed_quantity": 12,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 184.359,
+        "latency_ms": 305.887,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -782,7 +782,7 @@
         "observed_quantity": 8,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 170.423,
+        "latency_ms": 305.195,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -797,7 +797,7 @@
         "observed_quantity": 15,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 181.56,
+        "latency_ms": 296.601,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -812,7 +812,7 @@
         "observed_quantity": 2,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 195.657,
+        "latency_ms": 273.97,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -827,7 +827,7 @@
         "observed_quantity": 24,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 188.368,
+        "latency_ms": 259.696,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -842,7 +842,7 @@
         "observed_quantity": 3,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 180.309,
+        "latency_ms": 329.072,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -857,7 +857,7 @@
         "observed_quantity": 6,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 180.732,
+        "latency_ms": 271.375,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -872,7 +872,7 @@
         "observed_quantity": 20,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 182.487,
+        "latency_ms": 199.11,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -887,7 +887,7 @@
         "observed_quantity": 5,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 192.36,
+        "latency_ms": 200.139,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -902,7 +902,7 @@
         "observed_quantity": 4,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 168.02,
+        "latency_ms": 187.13,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -917,7 +917,7 @@
         "observed_quantity": 0,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 180.057,
+        "latency_ms": 194.83,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -932,7 +932,7 @@
         "observed_quantity": 0,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 194.59,
+        "latency_ms": 193.601,
         "input_lexical_tokens": 12,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -947,7 +947,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 172.673,
+        "latency_ms": 211.025,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -962,7 +962,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 170.74,
+        "latency_ms": 189.906,
         "input_lexical_tokens": 12,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -977,7 +977,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 185.517,
+        "latency_ms": 245.88,
         "input_lexical_tokens": 11,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -992,7 +992,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 175.095,
+        "latency_ms": 222.224,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1007,7 +1007,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 173.171,
+        "latency_ms": 218.248,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1022,7 +1022,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 165.925,
+        "latency_ms": 204.905,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1037,7 +1037,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 162.464,
+        "latency_ms": 190.548,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1052,7 +1052,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 162.799,
+        "latency_ms": 188.654,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1067,7 +1067,7 @@
         "observed_quantity": 12,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 164.901,
+        "latency_ms": 226.314,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1082,7 +1082,7 @@
         "observed_quantity": 20,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 173.106,
+        "latency_ms": 328.026,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1097,7 +1097,7 @@
         "observed_quantity": 24,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 173.23,
+        "latency_ms": 393.542,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1112,7 +1112,7 @@
         "observed_quantity": 15,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 182.222,
+        "latency_ms": 361.596,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1127,7 +1127,7 @@
         "observed_quantity": 2,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 218.601,
+        "latency_ms": 441.381,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1142,7 +1142,7 @@
         "observed_quantity": 6,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 271.563,
+        "latency_ms": 392.657,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1157,7 +1157,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 191.345,
+        "latency_ms": 390.719,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1172,7 +1172,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 169.936,
+        "latency_ms": 373.956,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1187,7 +1187,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 153.753,
+        "latency_ms": 346.329,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1202,7 +1202,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 180.395,
+        "latency_ms": 286.239,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1217,7 +1217,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 219.851,
+        "latency_ms": 261.152,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1232,7 +1232,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 225.147,
+        "latency_ms": 247.25,
         "input_lexical_tokens": 7,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1247,7 +1247,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 280.126,
+        "latency_ms": 279.58,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1262,7 +1262,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 286.544,
+        "latency_ms": 278.472,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1277,7 +1277,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 255.021,
+        "latency_ms": 271.178,
         "input_lexical_tokens": 8,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1292,7 +1292,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 263.949,
+        "latency_ms": 251.802,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1307,7 +1307,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 223.882,
+        "latency_ms": 208.069,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1322,7 +1322,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 245.84,
+        "latency_ms": 198.053,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1337,7 +1337,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 196.548,
+        "latency_ms": 207.132,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1352,7 +1352,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 201.092,
+        "latency_ms": 295.512,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1367,7 +1367,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 203.12,
+        "latency_ms": 371.383,
         "input_lexical_tokens": 11,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1382,7 +1382,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 265.262,
+        "latency_ms": 446.532,
         "input_lexical_tokens": 12,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1397,7 +1397,7 @@
         "observed_quantity": null,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 210.049,
+        "latency_ms": 632.036,
         "input_lexical_tokens": 10,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1412,7 +1412,7 @@
         "observed_quantity": 15,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 248.078,
+        "latency_ms": 435.85,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0
@@ -1427,7 +1427,7 @@
         "observed_quantity": 2,
         "correct": true,
         "attempts": 1,
-        "latency_ms": 250.295,
+        "latency_ms": 446.652,
         "input_lexical_tokens": 9,
         "output_lexical_tokens": 14,
         "api_cost_usd": 0

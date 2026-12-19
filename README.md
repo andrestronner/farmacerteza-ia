@@ -27,7 +27,7 @@ Navegador → FastAPI → Assistant → proceso local Naive Bayes → esquema De
 ```
 
 - [Interfaz](app/static/) con catálogo, teclado y conversación local. Usa texto plano para renderizar tanto los mensajes como los campos del resultado.
-- [API](app/main.py) con `GET /api/catalogo`, `POST /api/consultar` y `GET /api/health`. La salud anuncia que el proceso está en línea. Una respuesta de consulta informa por separado si el inventario pudo verificarse.
+- [API](app/main.py) con `GET /api/catalogo`, `POST /api/consultar` y `GET /api/health`. El esquema se expone en `/openapi.json`. La salud anuncia que el proceso está en línea. Una respuesta de consulta informa por separado si el inventario pudo verificarse.
 - [Modelo supervisado](app/model.py) que entrena Naive Bayes con cinco categorías en [training.json](data/training.json). Consulta datos estructurados mediante SQLite, sin RAG ni un LLM generativo.
 - [Orquestación](app/service.py) con esquema estricto, máximo de dos intentos para timeout o salida inválida y sin reintento ante un fallo permanente. La respuesta depende exclusivamente de las reglas del dominio y de datos conciliados.
 - [Persistencia](app/inventory.py) con `mode=ro`, `query_only`, selección explícita de campos y SQL parametrizado. La consulta combina el catálogo y la conciliación dentro de una misma lectura. Las notas sintéticas internas quedan fuera de la proyección.
@@ -37,7 +37,7 @@ Navegador → FastAPI → Assistant → proceso local Naive Bayes → esquema De
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe evaluation\evaluate.py --compare --report evidence\evaluation.json
+.\.venv\Scripts\python.exe evaluation\evaluate.py --compare --report .venv\evaluation-local.json
 ```
 
 La comparación toma como referencia el commit original `4f0be3d5e3080a73f37cc45dd2760293cd7e47d0`. Ambos cortes usan [las mismas 45 consultas](evaluation/cases.json), separadas de los ejemplos de entrenamiento. El caso se puntúa por el par **estado y cantidad**, con resultados individuales, cambios, latencia y costos en el [informe medido](evidence/evaluation.json).

@@ -25,7 +25,9 @@ def create_app(database: Path | None = None) -> FastAPI:
     )
     seed(database)
     assistant = Assistant(database)
-    api = FastAPI(title="FarmaCerteza IA", version="1.0.0")
+    api = FastAPI(
+        title="FarmaCerteza IA", version="1.0.0", docs_url=None, redoc_url=None
+    )
 
     @api.middleware("http")
     async def response_headers(request: Request, call_next):
@@ -34,10 +36,9 @@ def create_app(database: Path | None = None) -> FastAPI:
         response.headers["Referrer-Policy"] = "no-referrer"
         if request.url.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"
-        elif request.url.path not in {"/docs", "/redoc"}:
-            response.headers["Content-Security-Policy"] = (
-                "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
-            )
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+        )
         return response
 
     @api.exception_handler(RequestValidationError)

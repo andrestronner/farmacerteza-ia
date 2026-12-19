@@ -68,7 +68,7 @@ def run(source):
     times = [row["latency_ms"] for row in results]
     cost = sum(row["api_cost_usd"] for row in results)
     return {
-        "dataset_sha256": sha256(CASES.read_bytes()).hexdigest(),
+        "dataset_sha256": sha256(CASES.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
         "total": len(results),
         "correct": sum(row["correct"] for row in results),
         "by_group": groups,

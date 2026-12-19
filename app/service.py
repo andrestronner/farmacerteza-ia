@@ -117,9 +117,19 @@ class Assistant:
                 row = lookup_row(db, matches[0]["id"])
             if not row:
                 return result("unknown","No lo sé. No encontré el producto.")
-            if self.version=="v2" and (row["stock"]!=row["ledger"] or row["movement_count"]==0):
-                return result("inconsistent","Hay una diferencia entre las existencias y sus movimientos. No puedo confirmar la cantidad; consulta a una persona de la farmacia.",sku=row["id"],product=row["name"],evidence="Conciliación no conforme")
-            quantity=row["stock"]
+            quantity, ledger, movements = row["stock"], row["ledger"], row["movement_count"]
+            valid_counts = (
+                type(quantity) is int and quantity >= 0
+                and type(ledger) is int and ledger >= 0
+                and type(movements) is int and movements > 0
+            )
+            if not valid_counts or (self.version == "v2" and quantity != ledger):
+                return result(
+                    "inconsistent",
+                    "El inventario y sus movimientos no permiten confirmar la cantidad. "
+                    "Consulta a una persona de la farmacia.",
+                    sku=row["id"], product=row["name"], evidence="Conciliación no conforme",
+                )
             return result("available" if quantity else "unavailable",
                 f"{row['name']}: {'hay '+str(quantity)+' unidades' if quantity else 'sin existencias'} en el inventario de demostración.",
                 sku=row["id"],product=row["name"],quantity=quantity,

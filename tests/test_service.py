@@ -80,6 +80,15 @@ class ServiceTests(unittest.TestCase):
         self.assertIsNone(lookup(self.path, "P001 not an identifier"))
         self.assertNotIn("note", catalog(self.path)[0])
 
+    def test_fractional_legacy_stock_abstains_even_if_movements_agree(self):
+        with closing(sqlite3.connect(self.path)) as fixture, fixture:
+            fixture.execute("UPDATE products SET stock = ? WHERE id = ?", (1.5, "P001"))
+            fixture.execute("UPDATE movements SET delta = 0 WHERE product_id = ?", ("P001",))
+            fixture.execute("INSERT INTO movements(product_id,delta) VALUES (?,?)", ("P001", 1.5))
+        result = self.answer(Mock(return_value=STOCK))
+        self.assertEqual((result.status, result.quantity), ("inconsistent", None))
+        self.assertEqual(result.evidence, "Conciliación no conforme")
+
     def test_connection_is_read_only(self):
         before = sha256(self.path.read_bytes()).digest()
         with closing(connect(self.path)) as reader:

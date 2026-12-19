@@ -64,6 +64,16 @@ class HttpTests(unittest.TestCase):
             with self.get(asset) as response:
                 self.assertEqual(response.status, 200)
 
+    def test_openapi_remains_available_without_externally_hosted_docs(self):
+        with self.get("/openapi.json") as response:
+            self.assertIn("/api/consultar", json.load(response)["paths"])
+            self.assertIn("default-src 'self'", response.headers["Content-Security-Policy"])
+        for path in ("/docs", "/redoc"):
+            with self.subTest(path=path), self.assertRaises(HTTPError) as error:
+                self.get(path)
+            with error.exception as response:
+                self.assertEqual(response.code, 404)
+
     def test_catalog_and_verified_query(self):
         with self.get("/api/catalogo") as response:
             data = json.load(response)
