@@ -61,6 +61,9 @@ MEDICAL=re.compile(r"\b(dosis|dosificacion|tratamiento|contraindicaciones|embara
 OUTSIDE = re.compile(r"\b(precios?|cuanto cuesta|cuanto vale|costos?|domicilios?|horarios?|entregan|hacen entregas|servicio de entrega|reserv(?:a|ar)|pag(?:a|ar|o|os)|facturas?|direcciones?|descuentos?)\b")
 
 
+PRODUCT_NOT_FOUND = "No pude identificar ese producto en el inventario. Consulta a un asesor."
+
+
 class Assistant:
     def __init__(self,path,provider=None,version="v2"):
         self.path=path
@@ -97,8 +100,12 @@ class Assistant:
             return result("human","Solicita atención a una persona de la farmacia. Este prototipo no realiza transferencias reales.")
         if self.version == "v2" and OUTSIDE.search(normalized):
             return result("unknown", "Solo verifico disponibilidad; consulta a un asesor para precios u otros servicios.")
-        if decision.intent!="stock" or (self.version=="v2" and (decision.confidence<0.40 or decision.margin<0.08 or decision.known_features<2)):
-            return result("unknown","No lo sé. Solo puedo verificar existencias de productos identificados en el inventario.")
+        if decision.intent != "stock":
+            return result("unknown", "Solo verifico existencias. Para otras consultas, solicita ayuda a un asesor.")
+        if self.version == "v2" and (
+            decision.confidence < 0.40 or decision.margin < 0.08 or decision.known_features < 2
+        ):
+            return result("unknown", PRODUCT_NOT_FOUND)
         try:
             with snapshot(self.path) as db:
                 products = catalog_rows(db)
@@ -111,12 +118,12 @@ class Assistant:
                     )
                 ]
                 if not matches:
-                    return result("unknown", "No identifiqué ese producto. Solicita ayuda a un asesor.")
+                    return result("unknown", PRODUCT_NOT_FOUND)
                 if self.version == "v2" and len(matches) > 1:
                     return result("ambiguous", "Encontré varios productos. Consulta uno a la vez.")
                 row = lookup_row(db, matches[0]["id"])
             if not row:
-                return result("unknown","No lo sé. No encontré el producto.")
+                return result("unknown", PRODUCT_NOT_FOUND)
             quantity, ledger, movements = row["stock"], row["ledger"], row["movement_count"]
             valid_counts = (
                 type(quantity) is int and quantity >= 0

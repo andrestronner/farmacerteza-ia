@@ -98,6 +98,13 @@ class HttpTests(unittest.TestCase):
                 self.assertIn("Consulta" if status == "medical" else
                               "persona", result["message"])
 
+    def test_unknown_product_returns_one_referral_and_no_quantity(self):
+        with self.post({"query": "¿Hay unidades disponibles de cepillos dentales en inventario?"}) as response:
+            result = json.load(response)
+        self.assertEqual((result["status"], result["quantity"], result["sku"]), ("unknown", None, None))
+        self.assertIn("No pude identificar ese producto", result["message"])
+        self.assertEqual(result["message"].count("asesor"), 1)
+
     def test_invalid_input_is_not_reflected(self):
         for body in ({"query": "   "}, {"query": "x" * 501}, {"query": "ok", "metadata": "not-amplified"}):
             with self.subTest(fields=list(body)), self.assertRaises(HTTPError) as error:

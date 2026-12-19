@@ -11,10 +11,7 @@ const dateFormat = new Intl.DateTimeFormat("es-CO", {
   dateStyle: "medium", timeStyle: "short", timeZone: "America/Bogota"
 });
 const humanFallback = "No pude verificar el inventario. Consulta a una persona de la farmacia.";
-const clarification = {
-  unknown: "Si no puedes identificar el producto, solicita ayuda a un asesor.",
-  ambiguous: "Si necesitas ayuda para elegir el producto, consulta a un asesor."
-};
+const ambiguousHelp = "Si necesitas ayuda para elegir el producto, consulta a un asesor.";
 let pending = false;
 
 function renderMessage(sender, text, result) {
@@ -95,7 +92,7 @@ composer.addEventListener("submit", async (event) => {
     });
     if (!response.ok) throw new Error("query unavailable");
     const result = await response.json();
-    const help = clarification[result.status];
+    const help = result.status === "ambiguous" ? ambiguousHelp : "";
     renderMessage("assistant", help ? `${result.message} ${help}` : result.message, result);
   } catch {
     renderMessage("assistant", humanFallback);
