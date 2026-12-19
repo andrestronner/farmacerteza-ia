@@ -49,7 +49,7 @@ La comparación toma como referencia el commit original `4f0be3d5e3080a73f37cc45
 | Esquema, reintento, timeout, errores y caída de SQLite | [Pruebas del servicio](tests/test_service.py) |
 | Tokens, costo y latencia | [Resultados por caso](evidence/evaluation.json). Los tokens son unidades léxicas del texto y del JSON local, incluidas las repeticiones. Hay 0 tokens facturables y 0 USD de API por 1.000 peticiones. La cifra excluye infraestructura. p50 y p95 miden el servicio y su subproceso, sin navegador ni red. |
 | Arranque, configuración, pruebas y operación | Instrucciones anteriores, [configuración de ejemplo](.env.example), [bitácora de operación](MANUAL.md) |
-| Revisión independiente | Los dictámenes se conservan con el SHA que cada revisión evaluó. Las pruebas del equipo implementador se identifican como tales. |
+| Revisión independiente | [Dictámenes y recorrido visual](evidence/VERIFICACION.md), vinculados al corte que cada revisión evaluó. |
 | Defensa y cambio en vivo | [Guía práctica](docs/GUIA-DEFENSA.md) y [resumen](docs/DEFENSA-RESUMEN.md) |
 | Seguimiento y aceptación | Ramas y SHAs de Git sirven de referencia para el código. La aceptación y el envío pertenecen al responsable de la entrega. |
 

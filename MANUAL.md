@@ -20,3 +20,10 @@ Si indicas varios productos, consulta uno a la vez. Ante un error de inventario 
 ## Comprobaciones básicas
 
 Con Tab se puede recorrer los controles, con Intro enviar la consulta y con el botón del catálogo cargar un ejemplo en el campo de edición. Para detener la demo, vuelve a la terminal y usa Ctrl+C. Las pruebas técnicas reproducibles están enlazadas en el [README](README.md).
+## Capturas de la aplicación
+
+La [verificación visual](evidence/VERIFICACION.md) corresponde a la DEMO local en Edge con datos sintéticos.
+
+![Conversación y catálogo en Edge de escritorio](evidence/screenshots/edge-escritorio.jpeg)
+
+[Vista móvil emulada a 400 px](evidence/screenshots/edge-movil-400.png)
