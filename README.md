@@ -57,6 +57,36 @@ La comparación toma como referencia el commit original `4f0be3d5e3080a73f37cc45
 
 Las frases ambiguas, sinónimos desconocidos y preguntas fuera de alcance pueden provocar abstenciones. Las pruebas de inyección acreditan estos casos sobre este clasificador y la separación entre datos y decisiones. No prueban la seguridad de un sistema generativo. La demo no envía mensajes, no reserva existencias, no procesa pagos y no realiza atención clínica.
 
+## Seguridad, privacidad y consideraciones legales (Colombia)
+
+> **Anexo posterior a la entrega:** esta sección, preparada con asistencia de IA el 19/12/2026, complementa el corte `ade99f9254f454c9372342fb2574ddaed79ae0a2` enviado a evaluación. No modifica sus resultados, código ni evidencias originales. El manifiesto y los dictámenes corresponden a los cortes allí identificados, no a una nueva auditoría.
+
+### Controles implementados en el MVP
+
+- La demostración utiliza un catálogo y movimientos ficticios; no solicita identificación de pacientes, historias clínicas, recetas ni datos de pago. No deben escribirse datos personales reales en el chat: una entrada libre podría contenerlos accidentalmente y este MVP no implementa un filtro de anonimización.
+- El clasificador Naive Bayes se ejecuta localmente y no remite consultas a proveedores externos de modelos. Su salida se valida mediante un esquema; las cantidades no proceden del modelo, sino de la consulta y conciliación de datos.
+- SQLite se abre para las consultas con `mode=ro` y `PRAGMA query_only=ON`. Las instrucciones SQL emplean parámetros, no concatenación de entrada libre. Las reglas de alcance son complementarias, no una garantía universal contra ataques.
+- La aplicación declara sus límites: no modifica existencias, no realiza transferencias reales a asesores, no gestiona recetas ni proporciona diagnósticos, dosis o tratamientos. Ante fallos o discrepancias, evita confirmar cantidades.
+- Las pruebas de inyección, integridad y recuperación se circunscriben al entorno sintético y a los escenarios documentados en [las evidencias](evidence/VERIFICACION.md); no sustituyen una evaluación de seguridad en producción.
+
+### Marco normativo de referencia
+
+- [Ley 1581 de 2012](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981), arts. 4, 5 y 6: principios de finalidad, acceso restringido, seguridad y confidencialidad; los datos relativos a la salud son sensibles y su tratamiento está sujeto a restricciones y excepciones legales, incluida la autorización explícita cuando corresponde.
+- Decreto 1074 de 2015, Libro 2, Parte 2, Título 2, Capítulo 25: reglamentación de la protección de datos personales, incluida la pertinencia de la recolección y la autorización para finalidades específicas (véanse los arts. 2.2.2.25.2.1 y 2.2.2.25.2.2, citados en [esta resolución oficial de la SIC](https://sedeelectronica.sic.gov.co/sites/default/files/boletin-juridico/boletin/docs/RE73807-2022%20%281%29.pdf#page=6)).
+- [Ley 1273 de 2009](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34492): incorpora al Código Penal delitos relativos a la protección de información y sistemas informáticos. Las pruebas defensivas deben realizarse únicamente sobre entornos propios o expresamente autorizados.
+
+### Condiciones antes de una implementación real
+
+| Área | Requisito pendiente |
+|---|---|
+| Privacidad | Definir responsable y encargado, finalidades, base jurídica y autorizaciones pertinentes, política y aviso de privacidad, atención de derechos de titulares, retención y eliminación. Evitar datos clínicos si no son necesarios. |
+| Acceso e infraestructura | Incorporar autenticación, permisos mínimos, aislamiento por farmacia, TLS, gestión de secretos, respaldos y restauración, monitoreo y respuesta a incidentes. Validar seguridad y capacidad en un entorno autorizado. |
+| Integración con inventario real | Verificar permisos de solo lectura, calidad de fuentes y conciliación, actualización de existencias y comportamiento ante indisponibilidad. |
+| Canal conversacional | Analizar las condiciones contractuales y de privacidad de cualquier servicio externo (por ejemplo, WhatsApp), incluyendo destinatarios de datos y transferencias internacionales si corresponden. |
+| Validación previa | Evaluar los riesgos y las obligaciones sectoriales aplicables con asesoría jurídica y técnica competente antes de datos reales o producción. |
+
+Este anexo es una consideración técnica y normativa preliminar, no un dictamen jurídico, una certificación de seguridad ni una declaración de cumplimiento integral. El alcance continúa siendo una demo local con información sintética.
+
 ## Uso de IA
 
 La base se recuperó de un historial previo de tres commits. NEXO, mediante Codex, asistió en la implementación del flujo web, la evaluación y la documentación del incremento. El producto ejecuta un modelo local propio para clasificar intenciones. No llama a Codex ni a una API de IA durante las consultas.
